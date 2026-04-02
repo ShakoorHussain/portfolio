@@ -3,7 +3,7 @@ import { useInView } from 'framer-motion'
 import { useRef, useState } from 'react'
 import { Mail, Phone, MapPin, Send } from 'lucide-react'
 import { GitHubIcon, LinkedInIcon } from '../icons'
-
+import emailjs from '@emailjs/browser'
 export default function Contact() {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true })
@@ -132,9 +132,7 @@ export default function Contact() {
                 <Send size={16} />
                 {sent ? 'Message Sent! ✓' : 'Send Message'}
               </motion.button>
-              <p style={{ fontSize: 12, color: '#9ca3af', textAlign: 'center' }}>
-                💡 Connect <strong>EmailJS</strong> or <strong>Formspree</strong> for real submissions
-              </p>
+              
             </form>
           </motion.div>
         </div>
