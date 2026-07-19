@@ -90,17 +90,14 @@ export default function Hero() {
             fontFamily: 'var(--font-display)', fontSize: 'clamp(38px, 5.6vw, 62px)',
             fontWeight: 600, lineHeight: 1.08, marginBottom: 18, letterSpacing: '-0.02em', color: 'var(--text)',
           }}>
-            Shakoor Hussain —<br />
+            Shakoor Hussain-<br />
             <span style={{ color: 'var(--accent)' }}>Full Stack</span> &amp; AI Engineer
           </motion.h1>
 
           <motion.p {...fadeUp(0.2)} style={{
             fontSize: 16.5, lineHeight: 1.8, color: 'var(--text-secondary)', maxWidth: 520, marginBottom: 30,
           }}>
-            I build production-grade MERN &amp; Django applications and wire them up to real AI systems —
-            LLM agents, RAG pipelines, and voice interfaces — rather than bolting a chatbot on top.
-            Final-year BS IT student at the University of the Punjab, currently shipping AI features
-            as an intern at Recurso Lab.
+            I build production-grade MERN, Django & FastAPI applications and wire them up to real AI systems: LLM agents, RAG pipelines, and voice interfaces, rather than bolting a chatbot on top. Fresh graduate (BS Information Technology) from the University of the Punjab.
           </motion.p>
 
           <motion.div {...fadeUp(0.3)} style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 34 }}>
