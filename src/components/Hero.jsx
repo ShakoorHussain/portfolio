@@ -12,7 +12,7 @@ const fadeUp = (delay = 0) => ({
 const codeLines = [
   { k: 'name', v: "'Shakoor Hussain'" },
   { k: 'role', v: "'Full Stack AI Engineer'" },
-  { k: 'stack', v: "['MERN', 'Django', 'LangChain']" },
+  { k: 'stack', v: "['MERN', 'Django','FastAPI, 'LangChain','LangGraph','LangSmith','RAG','GraphRAG','AudioModels','n8n workflows','Vector Databases']" },
   { k: 'based_in', v: "'Lahore, Pakistan'" },
   { k: 'graduating', v: "2026" },
   { k: 'status', v: "'open_to_work'" },
