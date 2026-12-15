@@ -7,18 +7,18 @@ const HUMAN = 3
 const DONE = 5
 
 const steps = [
-  { name: 'Search', topic: 'search', idle: 'Finds the right documents' },
-  { name: 'Gateway', topic: 'gateway', idle: 'Hides personal data, picks a provider' },
-  { name: 'Agent', topic: 'agents', idle: 'Chooses a tool, if rules allow it' },
-  { name: 'Human', topic: 'agents', idle: 'Approves sensitive actions' },
-  { name: 'Evaluation', topic: 'evaluation', idle: 'Checks the result' },
+  { name: 'Find the facts', tech: 'Hybrid search', topic: 'search', idle: 'Looks in the right documents' },
+  { name: 'Protect private data', tech: 'LLM gateway', topic: 'gateway', idle: 'Hides personal data, picks a provider' },
+  { name: 'Choose a tool', tech: 'AI agent', topic: 'agents', idle: 'Only if the rules allow it' },
+  { name: 'Ask a person', tech: 'Human approval', topic: 'agents', idle: 'Before any sensitive action' },
+  { name: 'Check the answer', tech: 'LLM evaluation', topic: 'evaluation', idle: 'Compares it with the facts' },
 ]
 
 const requests = {
   email: {
     label: 'Email the audit date to sara@example.com',
     asks: true,
-    results: ['Found the audit schedule', 'Email address hidden', 'Wants to use the email tool'],
+    results: ['Found the audit schedule', 'Hid the email address', 'Wants to use the email tool'],
   },
   policy: {
     label: 'What does our password policy say?',
@@ -42,7 +42,7 @@ function outcome(run, i) {
   if (r.asks && i === HUMAN) return run.approved ? ['ok', 'You approved it'] : ['block', 'You rejected it']
   if (r.asks && i === 4) return ['ok', run.approved ? 'Date matches the schedule' : 'Correct: nothing was sent']
   const state = r.blocks?.includes(i) ? 'block' : r.skips?.includes(i) ? 'skip' : 'ok'
-  const provider = run.down ? '. OpenAI is down, so Anthropic takes over' : '. OpenAI takes it'
+  const provider = run.down ? '. OpenAI is down, so it uses Anthropic' : '. Uses OpenAI'
   return [state, r.results[i] + (i === 1 ? provider : '')]
 }
 
@@ -72,8 +72,8 @@ export default function Trace({ onTopic }) {
 
   return (
     <section className="trace hung" aria-labelledby="trace-title">
-      <h2 id="trace-title">Send an AI request</h2>
-      <p className="trace-note">See what happens between a question and a safe answer. These are the kinds of parts I build.</p>
+      <h2 id="trace-title">See how I keep AI safe</h2>
+      <p className="trace-note">A worked example. Pick a request and follow it from question to safe answer.</p>
 
       <fieldset className="asks">
         <legend className="sr-only">Choose a request</legend>
@@ -97,8 +97,9 @@ export default function Trace({ onTopic }) {
                 {result === 'skip' && <Minus size={14} strokeWidth={3} />}
                 {result === 'block' && <X size={14} strokeWidth={3} />}
               </span>
-              <button type="button" className="step" onClick={() => onTopic(s.topic)} aria-label={`${s.name}: read how it works`}>
-                {s.name}<ArrowDown size={13} aria-hidden="true" />
+              <button type="button" className="step" onClick={() => onTopic(s.topic)} aria-label={`${s.name}, ${s.tech}: read how it works`}>
+                <span>{s.name}<ArrowDown size={13} aria-hidden="true" /></span>
+                <small>{s.tech}</small>
               </button>
               <span className="result" key={text}>{text}</span>
             </li>
@@ -124,7 +125,6 @@ export default function Trace({ onTopic }) {
           <input type="checkbox" role="switch" checked={run.down} onChange={(e) => setRun(fresh(run.id, e.target.checked))} />
           <span>Pretend OpenAI is down</span>
         </label>
-        <small>Simulation. No model is called.</small>
       </div>
     </section>
   )
