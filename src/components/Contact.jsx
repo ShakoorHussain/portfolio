@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Check, Copy, Send } from 'lucide-react'
 import { GitHubIcon, LinkedInIcon } from '../icons'
-import { links } from '../content'
+import { links } from '../profiles'
 
 // Set these three in Vercel (and .env.local) to send through EmailJS. The template receives
 // {{name}}, {{email}} and {{message}}. Without them the form opens the visitor's own email app.
@@ -20,7 +20,7 @@ const problems = (d) => ({
   ...(!d.message.trim() && { message: 'Write a short message.' }),
 })
 
-export default function Contact() {
+export default function Contact({ wall, heading: [title, line] }) {
   const [status, setStatus] = useState('')
   const [errors, setErrors] = useState({})
   const [copied, setCopied] = useState('')
@@ -73,11 +73,11 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="wall contact" aria-labelledby="contact-title">
+    <section id="contact" className={`${wall} contact`} aria-labelledby="contact-title">
       <div className="wrap">
         <div data-reveal>
-          <h2 id="contact-title">Let’s talk about your AI product</h2>
-          <p className="lead">Write to me about an AI engineering role or any project on this page.</p>
+          <h2 id="contact-title">{title}</h2>
+          <p className="lead">{line}</p>
           <a className="mail" href={`mailto:${links.email}`}>{links.email}</a>
           <div className="row">
             <button type="button" className="btn quiet" onClick={copy}>

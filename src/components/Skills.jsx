@@ -1,13 +1,13 @@
 import { useState } from 'react'
-import { jobs, projects, skills } from '../content'
 
-const usedIn = (skill) => ({
-  jobs: jobs.filter((j) => j.uses.includes(skill)),
-  projects: projects.filter((p) => p.stack.includes(skill) || p.also.includes(skill)),
-})
+export default function Skills({ profile, onOpen }) {
+  const { jobs, skills, work, firstSkill } = profile
+  const [picked, setPicked] = useState(firstSkill)
+  const usedIn = (skill) => ({
+    jobs: jobs.filter((j) => j.uses.includes(skill)),
+    items: work.items.filter((p) => p.stack.includes(skill) || p.also.includes(skill)),
+  })
 
-export default function Skills({ onOpen }) {
-  const [picked, setPicked] = useState('AI Agents')
   return (
     <section id="skills" className="wrap skills" aria-labelledby="skills-title">
       <header className="head" data-reveal>
@@ -26,7 +26,7 @@ export default function Skills({ onOpen }) {
                     const u = usedIn(s)
                     return (
                       <li key={s}>
-                        {u.jobs.length + u.projects.length
+                        {u.jobs.length + u.items.length
                           ? <button type="button" aria-pressed={picked === s} onClick={() => setPicked(picked === s ? null : s)}>{s}</button>
                           : <span>{s}</span>}
                       </li>
@@ -38,7 +38,7 @@ export default function Skills({ onOpen }) {
                     <p className="found" key={picked}>
                       <span>Used in</span>
                       {found.jobs.map((j) => <a key={j.company} href="#work">{j.title}, {j.company.split(',')[0]}</a>)}
-                      {found.projects.map((p) => <button key={p.id} type="button" onClick={() => onOpen(p.id)}>{p.name}</button>)}
+                      {found.items.map((p) => <button key={p.id} type="button" onClick={() => onOpen(p.id)}>{p.name}</button>)}
                     </p>
                   )}
                 </div>

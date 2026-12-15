@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { ArrowRight, ArrowUpRight, Lock, Plus, X } from 'lucide-react'
-import { projectGroups, projects } from '../content'
 import { reducedMotion } from '../motion'
 import Art from './Art'
 
-export default function Projects({ openRef }) {
+export default function Projects({ wall, work, openRef }) {
+  const { groups, items: projects } = work
   const [id, setId] = useState(projects[0].id)
   const dialog = useRef(null)
   const project = projects.find((p) => p.id === id)
@@ -33,13 +33,13 @@ export default function Projects({ openRef }) {
   useEffect(() => { openRef.current = open })
 
   return (
-    <section id="projects" className="wall gallery" aria-labelledby="projects-title">
+    <section id="projects" className={`${wall} gallery`} aria-labelledby="projects-title">
       <div className="wrap">
         <header className="head" data-reveal>
-          <h2 id="projects-title">Projects</h2>
-          <p>Seven products. Open a frame to see the problem and what I built.</p>
+          <h2 id="projects-title">{work.title}</h2>
+          <p>{work.intro}</p>
         </header>
-        {projectGroups.map((g) => (
+        {groups.map((g) => (
           <div className="group" key={g.title}>
             <header data-reveal><h3>{g.title}</h3><p>{g.note}</p></header>
             <ul>
@@ -69,11 +69,11 @@ export default function Projects({ openRef }) {
             <p className="kind">{project.kind}<br />{project.live ? '' : `${project.group}, `}{project.dates}</p>
             <h3>The problem</h3>
             <p>{project.problem}</p>
-            <h3>What I built</h3>
-            <p>{project.built}</p>
-            <h3>Built with</h3>
+            <h3>{work.didLabel}</h3>
+            <p>{project.did}</p>
+            <h3>Tools</h3>
             <p>{project.stack.join(', ')}</p>
-            {!project.live && <p className="private"><Lock size={15} aria-hidden="true" /> {project.group === 'Liztek' ? 'Private company product' : 'No public demo'}</p>}
+            {project.note && <p className="private"><Lock size={15} aria-hidden="true" /> {project.note}</p>}
             <footer>
               {project.live && <a className="btn solid" href={project.live} target="_blank" rel="noopener noreferrer">Open live demo <ArrowUpRight size={17} aria-hidden="true" /></a>}
               <button type="button" className="btn quiet" onClick={() => open(next.id)}>Next: {next.name} <ArrowRight size={17} aria-hidden="true" /></button>
