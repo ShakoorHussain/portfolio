@@ -499,6 +499,7 @@ form > [role='status']:empty { margin-top: calc(var(--s3) * -1); }
   .hero > .wrap, .facts { grid-template-columns: minmax(0, 1fr); }
   .intro .row { gap: 0.4rem; }
   .intro .btn:not(.icon) { padding-inline: 0.85rem; }
+  .intro .btn:not(.icon) svg { display: none; }
   .hero .portrait { order: -1; justify-self: start; width: 12.5rem; }
   .facts { gap: var(--s2); }
   .top { gap: var(--s2); }
