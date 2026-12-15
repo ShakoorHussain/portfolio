@@ -7,6 +7,13 @@ export const links = {
   github: 'https://github.com/ShakoorHussain',
 }
 
+export const approach = [
+  ['Understand the problem', 'I ask who has the problem, how they handle it today and what it costs them.'],
+  ['Learn the domain', 'I learn the rules and language of the field, so I build for how it really works.'],
+  ['Map the workflow', 'I follow the work from start to finish and find the step where a feature helps most.'],
+  ['Build what is worth it', 'I build features that save time, lower risk or improve a decision. If one adds no value, I leave it out.'],
+]
+
 export const jobs = [
   {
     title: 'AI Engineer',

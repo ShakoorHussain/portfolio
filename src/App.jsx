@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Award, GraduationCap, Mail, Menu, Plus, X } from 'lucide-react'
 import { GitHubIcon, LinkedInIcon } from './icons'
-import { certifications, jobs, links, topics } from './content'
+import { approach, certifications, jobs, links, topics } from './content'
 import { followLight, reducedMotion, watchReveals } from './motion'
 import Trace from './components/Trace'
 import Projects from './components/Projects'
@@ -73,6 +73,20 @@ export default function App() {
               </div>
             </div>
             <Trace onTopic={showTopic} />
+          </div>
+        </section>
+
+        <section id="approach" className="rug" aria-labelledby="approach-title">
+          <div className="wrap">
+            <header className="head" data-reveal>
+              <h2 id="approach-title">I understand the business before I write code</h2>
+              <p>A feature is only worth building if it solves a real problem. So this is how I start.</p>
+            </header>
+            <ol className="path" data-reveal>
+              {approach.map(([title, text], i) => (
+                <li key={title} style={{ '--i': i }}><h3>{title}</h3><p>{text}</p></li>
+              ))}
+            </ol>
           </div>
         </section>
 
